@@ -53,4 +53,7 @@ public final class Prefs {
 
     public int bubbleY() { return p.getInt("bubbleY", 600); }
     public void setBubbleY(int y) { p.edit().putInt("bubbleY", y).apply(); }
+
+    public boolean bubbleHidden() { return p.getBoolean("bubbleHidden", false); }
+    public void setBubbleHidden(boolean h) { p.edit().putBoolean("bubbleHidden", h).apply(); }
 }

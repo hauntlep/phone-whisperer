@@ -78,10 +78,10 @@ public final class Overlay {
                     Gravity.TOP | Gravity.END);
             bubbleLp.y = svc.prefs().bubbleY();
             bubble.setOnTouchListener(new View.OnTouchListener() {
-                float downY; int startY; boolean moved;
+                float downY; int startY; boolean moved; long downAt;
                 public boolean onTouch(View v, MotionEvent e) {
                     switch (e.getActionMasked()) {
-                        case MotionEvent.ACTION_DOWN: downY = e.getRawY(); startY = bubbleLp.y; moved = false; return true;
+                        case MotionEvent.ACTION_DOWN: downY = e.getRawY(); startY = bubbleLp.y; moved = false; downAt = e.getEventTime(); return true;
                         case MotionEvent.ACTION_MOVE:
                             int dy = Math.round(e.getRawY() - downY);
                             if (Math.abs(dy) > Ui.dp(c, 6)) moved = true;
@@ -89,6 +89,7 @@ public final class Overlay {
                             return true;
                         case MotionEvent.ACTION_UP:
                             if (moved) svc.prefs().setBubbleY(bubbleLp.y);
+                            else if (e.getEventTime() - downAt > 600 && !svc.busy() && !teaching()) hideBubble();
                             else svc.onBubbleTap();
                             return true;
                     }
@@ -98,6 +99,24 @@ public final class Overlay {
             try { wm.addView(bubble, bubbleLp); } catch (Exception ignored) { bubble = null; }
         }});
     }
+
+    /** Hides the bubble until the accessibility button or the app brings it back. */
+    public void hideBubble() {
+        svc.prefs().setBubbleHidden(true);
+        Util.MAIN.post(new Runnable() { public void run() {
+            if (bubble != null) { try { wm.removeView(bubble); } catch (Exception ignored) { } bubble = null; }
+        }});
+        hidePanel();
+        status("Bubble hidden. Tap the accessibility button to bring it back.");
+        Util.MAIN.postDelayed(new Runnable() { public void run() { status(null); } }, 3500);
+    }
+
+    public void unhideBubble() {
+        svc.prefs().setBubbleHidden(false);
+        showBubble();
+    }
+
+    public boolean bubbleShown() { return bubble != null; }
 
     private void setBubbleColor(int color) {
         if (bubble != null) bubble.setBackground(Ui.round(color, Ui.dp(c, 24)));

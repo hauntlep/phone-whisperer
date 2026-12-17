@@ -30,7 +30,13 @@ public final class WhisperService extends AccessibilityService {
         runLog = new RunLog(this);
         shortcuts = new Shortcuts(this);
         overlay = new Overlay(this);
-        overlay.showBubble();
+        if (!prefs.bubbleHidden()) overlay.showBubble();
+        try {
+            getAccessibilityButtonController().registerAccessibilityButtonCallback(
+                    new android.accessibilityservice.AccessibilityButtonController.AccessibilityButtonCallback() {
+                        @Override public void onClicked(android.accessibilityservice.AccessibilityButtonController c) { onAccessibilityButton(); }
+                    });
+        } catch (Throwable ignored) { }
         instance = this;
     }
 
@@ -70,6 +76,13 @@ public final class WhisperService extends AccessibilityService {
     public String brainLabel() {
         Brain b = brain();
         return b == null ? "No AI set up: shortcuts and simple commands only" : "Brain: " + b.name();
+    }
+
+    /** The system accessibility button (or shortcut): brings a hidden bubble back and opens the command bar. */
+    public void onAccessibilityButton() {
+        if (running != null) { onBubbleTap(); return; }
+        if (!overlay.bubbleShown()) overlay.unhideBubble();
+        overlay.showCommand();
     }
 
     public void onBubbleTap() {

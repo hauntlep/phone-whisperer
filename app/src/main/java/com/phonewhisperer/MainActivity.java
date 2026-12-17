@@ -62,6 +62,12 @@ public final class MainActivity extends Activity {
             startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName())));
         } }), Ui.weight(this, 3));
         v.addView(r);
+        v.addView(Ui.text(this, "Not using it? Press and hold the ✦ bubble to hide it. Tap the accessibility button (the little person icon in your navigation bar) to bring it back and open the command bar.", 13, Ui.DIM));
+        v.addView(Ui.button(this, "Show or hide the bubble", Ui.CARD2, new View.OnClickListener() { public void onClick(View x) {
+            WhisperService s = WhisperService.get();
+            if (s == null) { toast("Turn Phone Whisperer on in Accessibility first."); return; }
+            if (s.overlay().bubbleShown()) s.overlay().hideBubble(); else s.overlay().unhideBubble();
+        } }));
         v.addView(Ui.button(this, "Allow microphone (for 🎤)", Ui.CARD2, new View.OnClickListener() { public void onClick(View x) {
             if (Build.VERSION.SDK_INT >= 23) requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, 1);
         } }));
