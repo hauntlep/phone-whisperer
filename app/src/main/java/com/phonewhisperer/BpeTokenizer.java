@@ -74,7 +74,7 @@ public final class BpeTokenizer {
             ranks.put(a + "\u0000" + b, i);
         }
         String pat = findSplit(root.opt("pre_tokenizer"));
-        split = Pattern.compile(pat == null ? DEFAULT_SPLIT : pat, Pattern.UNICODE_CHARACTER_CLASS);
+        split = compileSplit(pat == null ? DEFAULT_SPLIT : pat);
         JSONObject norm = root.optJSONObject("normalizer");
         nfc = norm != null && norm.toString().contains("NFC");
         StringBuilder ap = new StringBuilder();
@@ -123,6 +123,15 @@ public final class BpeTokenizer {
         }
         if (last < text.length()) encodeOrdinary(text.substring(last), out);
         return out;
+    }
+
+    /** Android's regex engine (ICU) is already Unicode-aware and rejects UNICODE_CHARACTER_CLASS; desktop Java needs it. */
+    static Pattern compileSplit(String pat) {
+        try {
+            return Pattern.compile(pat, Pattern.UNICODE_CHARACTER_CLASS);
+        } catch (IllegalArgumentException e) {
+            return Pattern.compile(pat);
+        }
     }
 
     private void encodeOrdinary(String text, List<Integer> out) {
