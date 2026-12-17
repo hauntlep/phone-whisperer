@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="service_desc">Phone Whisperer reads what is on your screen and taps, types and scrolls for you when you give it a command or teach it a task. It acts only after you type or say a command, and it asks before anything that sends, posts or deletes. Screen text goes only to the brain you pick: the model on your phone, or the cloud service whose key you added.</string>
+</resources>

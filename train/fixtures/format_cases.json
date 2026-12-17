@@ -1,0 +1,681 @@
+{
+ "note": "elements are [id, role, label, value, checked, scrolls, enabled]; steps are [n, action, target, text]; risky = Java s.matches(RISKY_WORDS)",
+ "system": "You are Phone Whisperer, an assistant that operates an Android phone for its owner.\nEach turn you get the owner's task, the steps done so far and the elements on the screen.\nReply with exactly one JSON object for the next action, and nothing else.\nActions:\n{\"action\":\"tap\",\"id\":N}\n{\"action\":\"long_press\",\"id\":N}\n{\"action\":\"type\",\"id\":N,\"text\":\"...\"}\n{\"action\":\"scroll\",\"id\":N,\"dir\":\"down\"} (dir is up or down)\n{\"action\":\"back\"}\n{\"action\":\"home\"}\n{\"action\":\"open_app\",\"name\":\"...\"}\n{\"action\":\"wait\"}\n{\"action\":\"ask\",\"question\":\"...\"} when the task is unclear or you need the owner\n{\"action\":\"done\",\"summary\":\"...\"} when the task is finished\nAdd \"risky\":true to any action that sends, posts, shares, deletes, cancels, pays, buys or cannot be undone.\nOnly use ids that appear on the screen. If an example from the owner is given, follow the same steps.",
+ "cases": [
+  {
+   "name": "simple_no_example",
+   "task": "Turn off read receipts",
+   "app": "Chatter",
+   "example": null,
+   "history": [],
+   "elements": [
+    [
+     0,
+     "text",
+     "Privacy",
+     null,
+     null,
+     false,
+     true
+    ],
+    [
+     1,
+     "switch",
+     "Read receipts",
+     null,
+     true,
+     false,
+     true
+    ],
+    [
+     2,
+     "button",
+     "Back",
+     null,
+     null,
+     false,
+     true
+    ]
+   ],
+   "action": {
+    "action": "tap",
+    "id": 1
+   },
+   "expected_screen": [
+    "[0] text \"Privacy\"",
+    "[1] switch \"Read receipts\" on",
+    "[2] button \"Back\""
+   ],
+   "expected_user": "Task: Turn off read receipts\nApp: Chatter\nDone so far:\nnothing yet\nScreen:\n[0] text \"Privacy\"\n[1] switch \"Read receipts\" on\n[2] button \"Back\"\nReply with one JSON action.",
+   "expected_action": "{\"action\":\"tap\",\"id\":1}",
+   "expected_chat_prompt": "<|im_start|>system\nYou are Phone Whisperer, an assistant that operates an Android phone for its owner.\nEach turn you get the owner's task, the steps done so far and the elements on the screen.\nReply with exactly one JSON object for the next action, and nothing else.\nActions:\n{\"action\":\"tap\",\"id\":N}\n{\"action\":\"long_press\",\"id\":N}\n{\"action\":\"type\",\"id\":N,\"text\":\"...\"}\n{\"action\":\"scroll\",\"id\":N,\"dir\":\"down\"} (dir is up or down)\n{\"action\":\"back\"}\n{\"action\":\"home\"}\n{\"action\":\"open_app\",\"name\":\"...\"}\n{\"action\":\"wait\"}\n{\"action\":\"ask\",\"question\":\"...\"} when the task is unclear or you need the owner\n{\"action\":\"done\",\"summary\":\"...\"} when the task is finished\nAdd \"risky\":true to any action that sends, posts, shares, deletes, cancels, pays, buys or cannot be undone.\nOnly use ids that appear on the screen. If an example from the owner is given, follow the same steps.<|im_end|>\n<|im_start|>user\nTask: Turn off read receipts\nApp: Chatter\nDone so far:\nnothing yet\nScreen:\n[0] text \"Privacy\"\n[1] switch \"Read receipts\" on\n[2] button \"Back\"\nReply with one JSON action.<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "name": "quotes_and_newlines",
+   "task": "Draft a message to Sam:\n\"running late\"  \t ok?",
+   "app": "",
+   "example": null,
+   "history": [
+    "1. tap \"Sam 'Sammy' Lee\""
+   ],
+   "elements": [
+    [
+     3,
+     "input",
+     "Message",
+     "",
+     null,
+     false,
+     true
+    ],
+    [
+     4,
+     "button",
+     "Send",
+     null,
+     null,
+     false,
+     true
+    ],
+    [
+     5,
+     "text",
+     "Line one\nLine \"two\"\r\nthree",
+     null,
+     null,
+     false,
+     true
+    ]
+   ],
+   "action": {
+    "action": "type",
+    "id": 3,
+    "text": "I'm \"running\" late\nsorry \\ bye\t!"
+   },
+   "expected_screen": [
+    "[3] input \"Message\" value=\"\"",
+    "[4] button \"Send\"",
+    "[5] text \"Line one Line 'two' three\""
+   ],
+   "expected_user": "Task: Draft a message to Sam: 'running late' ok?\nApp: unknown\nDone so far:\n1. tap \"Sam 'Sammy' Lee\"\nScreen:\n[3] input \"Message\" value=\"\"\n[4] button \"Send\"\n[5] text \"Line one Line 'two' three\"\nReply with one JSON action.",
+   "expected_action": "{\"action\":\"type\",\"id\":3,\"text\":\"I'm \\\"running\\\" late\\nsorry \\\\ bye !\"}",
+   "expected_chat_prompt": "<|im_start|>system\nYou are Phone Whisperer, an assistant that operates an Android phone for its owner.\nEach turn you get the owner's task, the steps done so far and the elements on the screen.\nReply with exactly one JSON object for the next action, and nothing else.\nActions:\n{\"action\":\"tap\",\"id\":N}\n{\"action\":\"long_press\",\"id\":N}\n{\"action\":\"type\",\"id\":N,\"text\":\"...\"}\n{\"action\":\"scroll\",\"id\":N,\"dir\":\"down\"} (dir is up or down)\n{\"action\":\"back\"}\n{\"action\":\"home\"}\n{\"action\":\"open_app\",\"name\":\"...\"}\n{\"action\":\"wait\"}\n{\"action\":\"ask\",\"question\":\"...\"} when the task is unclear or you need the owner\n{\"action\":\"done\",\"summary\":\"...\"} when the task is finished\nAdd \"risky\":true to any action that sends, posts, shares, deletes, cancels, pays, buys or cannot be undone.\nOnly use ids that appear on the screen. If an example from the owner is given, follow the same steps.<|im_end|>\n<|im_start|>user\nTask: Draft a message to Sam: 'running late' ok?\nApp: unknown\nDone so far:\n1. tap \"Sam 'Sammy' Lee\"\nScreen:\n[3] input \"Message\" value=\"\"\n[4] button \"Send\"\n[5] text \"Line one Line 'two' three\"\nReply with one JSON action.<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "name": "long_labels_truncate",
+   "task": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "app": "A very long application name that keeps going and going past sixty chars",
+   "example": null,
+   "history": [],
+   "elements": [
+    [
+     7,
+     "item",
+     "Newsletter: the quick brown fox jumps over the lazy dog the quick brown fox jumps over the lazy dog the quick brown fox jumps over the lazy dog ",
+     "value value value value value value value value value value value value value value value ",
+     null,
+     false,
+     true
+    ],
+    [
+     8,
+     "text",
+     "exactly eighty characters label padding padding padding padding padding paddi",
+     null,
+     null,
+     false,
+     true
+    ]
+   ],
+   "action": {
+    "action": "scroll",
+    "id": 7,
+    "dir": "down"
+   },
+   "expected_screen": [
+    "[7] item \"Newsletter: the quick brown fox jumps over the lazy dog the quick brown fox jum…\" value=\"value value value value value value value value value value…\"",
+    "[8] text \"exactly eighty characters label padding padding padding padding padding paddi\""
+   ],
+   "expected_user": "Task: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…\nApp: A very long application name that keeps going and going pas…\nDone so far:\nnothing yet\nScreen:\n[7] item \"Newsletter: the quick brown fox jumps over the lazy dog the quick brown fox jum…\" value=\"value value value value value value value value value value…\"\n[8] text \"exactly eighty characters label padding padding padding padding padding paddi\"\nReply with one JSON action.",
+   "expected_action": "{\"action\":\"scroll\",\"id\":7,\"dir\":\"down\"}",
+   "expected_chat_prompt": "<|im_start|>system\nYou are Phone Whisperer, an assistant that operates an Android phone for its owner.\nEach turn you get the owner's task, the steps done so far and the elements on the screen.\nReply with exactly one JSON object for the next action, and nothing else.\nActions:\n{\"action\":\"tap\",\"id\":N}\n{\"action\":\"long_press\",\"id\":N}\n{\"action\":\"type\",\"id\":N,\"text\":\"...\"}\n{\"action\":\"scroll\",\"id\":N,\"dir\":\"down\"} (dir is up or down)\n{\"action\":\"back\"}\n{\"action\":\"home\"}\n{\"action\":\"open_app\",\"name\":\"...\"}\n{\"action\":\"wait\"}\n{\"action\":\"ask\",\"question\":\"...\"} when the task is unclear or you need the owner\n{\"action\":\"done\",\"summary\":\"...\"} when the task is finished\nAdd \"risky\":true to any action that sends, posts, shares, deletes, cancels, pays, buys or cannot be undone.\nOnly use ids that appear on the screen. If an example from the owner is given, follow the same steps.<|im_end|>\n<|im_start|>user\nTask: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…\nApp: A very long application name that keeps going and going pas…\nDone so far:\nnothing yet\nScreen:\n[7] item \"Newsletter: the quick brown fox jumps over the lazy dog the quick brown fox jum…\" value=\"value value value value value value value value value value…\"\n[8] text \"exactly eighty characters label padding padding padding padding padding paddi\"\nReply with one JSON action.<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "name": "unicode_emoji",
+   "task": "Hide chats from Zoë 🎉 older than 6 months",
+   "app": "Snäpchat ✨",
+   "example": null,
+   "history": [],
+   "elements": [
+    [
+     1,
+     "item",
+     "Zoë 🎉 · ¿Qué tal? · 7mo",
+     null,
+     null,
+     false,
+     true
+    ],
+    [
+     2,
+     "item",
+     "李雷 · 你好 · 2d",
+     null,
+     null,
+     false,
+     true
+    ],
+    [
+     3,
+     "image",
+     "a🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂",
+     null,
+     null,
+     false,
+     true
+    ]
+   ],
+   "action": {
+    "action": "long_press",
+    "id": 1,
+    "risky": false
+   },
+   "expected_screen": [
+    "[1] item \"Zoë 🎉 · ¿Qué tal? · 7mo\"",
+    "[2] item \"李雷 · 你好 · 2d\"",
+    "[3] image \"a🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂…\""
+   ],
+   "expected_user": "Task: Hide chats from Zoë 🎉 older than 6 months\nApp: Snäpchat ✨\nDone so far:\nnothing yet\nScreen:\n[1] item \"Zoë 🎉 · ¿Qué tal? · 7mo\"\n[2] item \"李雷 · 你好 · 2d\"\n[3] image \"a🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂…\"\nReply with one JSON action.",
+   "expected_action": "{\"action\":\"long_press\",\"id\":1}",
+   "expected_chat_prompt": "<|im_start|>system\nYou are Phone Whisperer, an assistant that operates an Android phone for its owner.\nEach turn you get the owner's task, the steps done so far and the elements on the screen.\nReply with exactly one JSON object for the next action, and nothing else.\nActions:\n{\"action\":\"tap\",\"id\":N}\n{\"action\":\"long_press\",\"id\":N}\n{\"action\":\"type\",\"id\":N,\"text\":\"...\"}\n{\"action\":\"scroll\",\"id\":N,\"dir\":\"down\"} (dir is up or down)\n{\"action\":\"back\"}\n{\"action\":\"home\"}\n{\"action\":\"open_app\",\"name\":\"...\"}\n{\"action\":\"wait\"}\n{\"action\":\"ask\",\"question\":\"...\"} when the task is unclear or you need the owner\n{\"action\":\"done\",\"summary\":\"...\"} when the task is finished\nAdd \"risky\":true to any action that sends, posts, shares, deletes, cancels, pays, buys or cannot be undone.\nOnly use ids that appear on the screen. If an example from the owner is given, follow the same steps.<|im_end|>\n<|im_start|>user\nTask: Hide chats from Zoë 🎉 older than 6 months\nApp: Snäpchat ✨\nDone so far:\nnothing yet\nScreen:\n[1] item \"Zoë 🎉 · ¿Qué tal? · 7mo\"\n[2] item \"李雷 · 你好 · 2d\"\n[3] image \"a🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂…\"\nReply with one JSON action.<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "name": "checked_on_off_disabled_scrolls",
+   "task": "Turn on dark mode",
+   "app": "Settings",
+   "example": null,
+   "history": [],
+   "elements": [
+    [
+     0,
+     "switch",
+     "Dark mode",
+     null,
+     false,
+     false,
+     true
+    ],
+    [
+     1,
+     "checkbox",
+     "Remember me",
+     null,
+     true,
+     false,
+     false
+    ],
+    [
+     2,
+     "list",
+     "Options",
+     null,
+     null,
+     true,
+     true
+    ],
+    [
+     3,
+     "button",
+     "",
+     null,
+     null,
+     false,
+     false
+    ],
+    [
+     4,
+     "tab",
+     null,
+     null,
+     null,
+     false,
+     true
+    ]
+   ],
+   "action": {
+    "action": "tap",
+    "id": 0
+   },
+   "expected_screen": [
+    "[0] switch \"Dark mode\" off",
+    "[1] checkbox \"Remember me\" on (disabled)",
+    "[2] list \"Options\" (scrolls)",
+    "[3] button (disabled)",
+    "[4] tab"
+   ],
+   "expected_user": "Task: Turn on dark mode\nApp: Settings\nDone so far:\nnothing yet\nScreen:\n[0] switch \"Dark mode\" off\n[1] checkbox \"Remember me\" on (disabled)\n[2] list \"Options\" (scrolls)\n[3] button (disabled)\n[4] tab\nReply with one JSON action.",
+   "expected_action": "{\"action\":\"tap\",\"id\":0}",
+   "expected_chat_prompt": "<|im_start|>system\nYou are Phone Whisperer, an assistant that operates an Android phone for its owner.\nEach turn you get the owner's task, the steps done so far and the elements on the screen.\nReply with exactly one JSON object for the next action, and nothing else.\nActions:\n{\"action\":\"tap\",\"id\":N}\n{\"action\":\"long_press\",\"id\":N}\n{\"action\":\"type\",\"id\":N,\"text\":\"...\"}\n{\"action\":\"scroll\",\"id\":N,\"dir\":\"down\"} (dir is up or down)\n{\"action\":\"back\"}\n{\"action\":\"home\"}\n{\"action\":\"open_app\",\"name\":\"...\"}\n{\"action\":\"wait\"}\n{\"action\":\"ask\",\"question\":\"...\"} when the task is unclear or you need the owner\n{\"action\":\"done\",\"summary\":\"...\"} when the task is finished\nAdd \"risky\":true to any action that sends, posts, shares, deletes, cancels, pays, buys or cannot be undone.\nOnly use ids that appear on the screen. If an example from the owner is given, follow the same steps.<|im_end|>\n<|im_start|>user\nTask: Turn on dark mode\nApp: Settings\nDone so far:\nnothing yet\nScreen:\n[0] switch \"Dark mode\" off\n[1] checkbox \"Remember me\" on (disabled)\n[2] list \"Options\" (scrolls)\n[3] button (disabled)\n[4] tab\nReply with one JSON action.<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "name": "example_present",
+   "task": "Cancel my Streamly subscription",
+   "app": "Streamly",
+   "example": [
+    "1. tap \"Account\"",
+    "2. tap \"Membership\"",
+    "3. tap \"End membership\"",
+    "4. tap \"Confirm cancellation\""
+   ],
+   "history": [
+    "1. tap \"Profile\""
+   ],
+   "elements": [
+    [
+     0,
+     "text",
+     "Profile",
+     null,
+     null,
+     false,
+     true
+    ],
+    [
+     1,
+     "item",
+     "Plan & billing",
+     null,
+     null,
+     false,
+     true
+    ],
+    [
+     2,
+     "button",
+     "Sign out",
+     null,
+     null,
+     false,
+     true
+    ]
+   ],
+   "action": {
+    "action": "tap",
+    "id": 1
+   },
+   "expected_screen": [
+    "[0] text \"Profile\"",
+    "[1] item \"Plan & billing\"",
+    "[2] button \"Sign out\""
+   ],
+   "expected_user": "Task: Cancel my Streamly subscription\nApp: Streamly\nExample from the owner:\n1. tap \"Account\"\n2. tap \"Membership\"\n3. tap \"End membership\"\n4. tap \"Confirm cancellation\"\nDone so far:\n1. tap \"Profile\"\nScreen:\n[0] text \"Profile\"\n[1] item \"Plan & billing\"\n[2] button \"Sign out\"\nReply with one JSON action.",
+   "expected_action": "{\"action\":\"tap\",\"id\":1}",
+   "expected_chat_prompt": "<|im_start|>system\nYou are Phone Whisperer, an assistant that operates an Android phone for its owner.\nEach turn you get the owner's task, the steps done so far and the elements on the screen.\nReply with exactly one JSON object for the next action, and nothing else.\nActions:\n{\"action\":\"tap\",\"id\":N}\n{\"action\":\"long_press\",\"id\":N}\n{\"action\":\"type\",\"id\":N,\"text\":\"...\"}\n{\"action\":\"scroll\",\"id\":N,\"dir\":\"down\"} (dir is up or down)\n{\"action\":\"back\"}\n{\"action\":\"home\"}\n{\"action\":\"open_app\",\"name\":\"...\"}\n{\"action\":\"wait\"}\n{\"action\":\"ask\",\"question\":\"...\"} when the task is unclear or you need the owner\n{\"action\":\"done\",\"summary\":\"...\"} when the task is finished\nAdd \"risky\":true to any action that sends, posts, shares, deletes, cancels, pays, buys or cannot be undone.\nOnly use ids that appear on the screen. If an example from the owner is given, follow the same steps.<|im_end|>\n<|im_start|>user\nTask: Cancel my Streamly subscription\nApp: Streamly\nExample from the owner:\n1. tap \"Account\"\n2. tap \"Membership\"\n3. tap \"End membership\"\n4. tap \"Confirm cancellation\"\nDone so far:\n1. tap \"Profile\"\nScreen:\n[0] text \"Profile\"\n[1] item \"Plan & billing\"\n[2] button \"Sign out\"\nReply with one JSON action.<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "name": "risky_confirm",
+   "task": "finish canceling this subscription",
+   "app": "Tunes+",
+   "example": null,
+   "history": [],
+   "elements": [
+    [
+     0,
+     "text",
+     "Cancel your plan?",
+     null,
+     null,
+     false,
+     true
+    ],
+    [
+     1,
+     "button",
+     "Keep plan",
+     null,
+     null,
+     false,
+     true
+    ],
+    [
+     2,
+     "button",
+     "Cancel plan",
+     null,
+     null,
+     false,
+     true
+    ]
+   ],
+   "action": {
+    "action": "tap",
+    "id": 2,
+    "risky": true
+   },
+   "expected_screen": [
+    "[0] text \"Cancel your plan?\"",
+    "[1] button \"Keep plan\"",
+    "[2] button \"Cancel plan\""
+   ],
+   "expected_user": "Task: finish canceling this subscription\nApp: Tunes+\nDone so far:\nnothing yet\nScreen:\n[0] text \"Cancel your plan?\"\n[1] button \"Keep plan\"\n[2] button \"Cancel plan\"\nReply with one JSON action.",
+   "expected_action": "{\"action\":\"tap\",\"id\":2,\"risky\":true}",
+   "expected_chat_prompt": "<|im_start|>system\nYou are Phone Whisperer, an assistant that operates an Android phone for its owner.\nEach turn you get the owner's task, the steps done so far and the elements on the screen.\nReply with exactly one JSON object for the next action, and nothing else.\nActions:\n{\"action\":\"tap\",\"id\":N}\n{\"action\":\"long_press\",\"id\":N}\n{\"action\":\"type\",\"id\":N,\"text\":\"...\"}\n{\"action\":\"scroll\",\"id\":N,\"dir\":\"down\"} (dir is up or down)\n{\"action\":\"back\"}\n{\"action\":\"home\"}\n{\"action\":\"open_app\",\"name\":\"...\"}\n{\"action\":\"wait\"}\n{\"action\":\"ask\",\"question\":\"...\"} when the task is unclear or you need the owner\n{\"action\":\"done\",\"summary\":\"...\"} when the task is finished\nAdd \"risky\":true to any action that sends, posts, shares, deletes, cancels, pays, buys or cannot be undone.\nOnly use ids that appear on the screen. If an example from the owner is given, follow the same steps.<|im_end|>\n<|im_start|>user\nTask: finish canceling this subscription\nApp: Tunes+\nDone so far:\nnothing yet\nScreen:\n[0] text \"Cancel your plan?\"\n[1] button \"Keep plan\"\n[2] button \"Cancel plan\"\nReply with one JSON action.<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "name": "ask_action",
+   "task": "Message Alex",
+   "app": "Chatter",
+   "example": null,
+   "history": [],
+   "elements": [
+    [
+     0,
+     "item",
+     "Alex Kim",
+     null,
+     null,
+     false,
+     true
+    ],
+    [
+     1,
+     "item",
+     "Alex Rivera",
+     null,
+     null,
+     false,
+     true
+    ]
+   ],
+   "action": {
+    "action": "ask",
+    "question": "Which Alex: \"Alex Kim\" or Alex Rivera?"
+   },
+   "expected_screen": [
+    "[0] item \"Alex Kim\"",
+    "[1] item \"Alex Rivera\""
+   ],
+   "expected_user": "Task: Message Alex\nApp: Chatter\nDone so far:\nnothing yet\nScreen:\n[0] item \"Alex Kim\"\n[1] item \"Alex Rivera\"\nReply with one JSON action.",
+   "expected_action": "{\"action\":\"ask\",\"question\":\"Which Alex: \\\"Alex Kim\\\" or Alex Rivera?\"}",
+   "expected_chat_prompt": "<|im_start|>system\nYou are Phone Whisperer, an assistant that operates an Android phone for its owner.\nEach turn you get the owner's task, the steps done so far and the elements on the screen.\nReply with exactly one JSON object for the next action, and nothing else.\nActions:\n{\"action\":\"tap\",\"id\":N}\n{\"action\":\"long_press\",\"id\":N}\n{\"action\":\"type\",\"id\":N,\"text\":\"...\"}\n{\"action\":\"scroll\",\"id\":N,\"dir\":\"down\"} (dir is up or down)\n{\"action\":\"back\"}\n{\"action\":\"home\"}\n{\"action\":\"open_app\",\"name\":\"...\"}\n{\"action\":\"wait\"}\n{\"action\":\"ask\",\"question\":\"...\"} when the task is unclear or you need the owner\n{\"action\":\"done\",\"summary\":\"...\"} when the task is finished\nAdd \"risky\":true to any action that sends, posts, shares, deletes, cancels, pays, buys or cannot be undone.\nOnly use ids that appear on the screen. If an example from the owner is given, follow the same steps.<|im_end|>\n<|im_start|>user\nTask: Message Alex\nApp: Chatter\nDone so far:\nnothing yet\nScreen:\n[0] item \"Alex Kim\"\n[1] item \"Alex Rivera\"\nReply with one JSON action.<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "name": "done_action_history",
+   "task": "Log 8 glasses of water",
+   "app": "Hydro",
+   "example": null,
+   "history": [
+    "1. tap \"Add entry\"",
+    "2. type \"Amount\" text=\"8\"",
+    "3. tap \"Save\"",
+    "4. back"
+   ],
+   "elements": [
+    [
+     0,
+     "text",
+     "Today: 8 glasses",
+     null,
+     null,
+     false,
+     true
+    ]
+   ],
+   "action": {
+    "action": "done",
+    "summary": "Logged 8 glasses.\nAll set"
+   },
+   "expected_screen": [
+    "[0] text \"Today: 8 glasses\""
+   ],
+   "expected_user": "Task: Log 8 glasses of water\nApp: Hydro\nDone so far:\n1. tap \"Add entry\"\n2. type \"Amount\" text=\"8\"\n3. tap \"Save\"\n4. back\nScreen:\n[0] text \"Today: 8 glasses\"\nReply with one JSON action.",
+   "expected_action": "{\"action\":\"done\",\"summary\":\"Logged 8 glasses.\\nAll set\"}",
+   "expected_chat_prompt": "<|im_start|>system\nYou are Phone Whisperer, an assistant that operates an Android phone for its owner.\nEach turn you get the owner's task, the steps done so far and the elements on the screen.\nReply with exactly one JSON object for the next action, and nothing else.\nActions:\n{\"action\":\"tap\",\"id\":N}\n{\"action\":\"long_press\",\"id\":N}\n{\"action\":\"type\",\"id\":N,\"text\":\"...\"}\n{\"action\":\"scroll\",\"id\":N,\"dir\":\"down\"} (dir is up or down)\n{\"action\":\"back\"}\n{\"action\":\"home\"}\n{\"action\":\"open_app\",\"name\":\"...\"}\n{\"action\":\"wait\"}\n{\"action\":\"ask\",\"question\":\"...\"} when the task is unclear or you need the owner\n{\"action\":\"done\",\"summary\":\"...\"} when the task is finished\nAdd \"risky\":true to any action that sends, posts, shares, deletes, cancels, pays, buys or cannot be undone.\nOnly use ids that appear on the screen. If an example from the owner is given, follow the same steps.<|im_end|>\n<|im_start|>user\nTask: Log 8 glasses of water\nApp: Hydro\nDone so far:\n1. tap \"Add entry\"\n2. type \"Amount\" text=\"8\"\n3. tap \"Save\"\n4. back\nScreen:\n[0] text \"Today: 8 glasses\"\nReply with one JSON action.<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "name": "other_actions",
+   "task": "Open Maps",
+   "app": null,
+   "example": [],
+   "history": [],
+   "elements": [
+    [
+     0,
+     "button",
+     "Phone",
+     null,
+     null,
+     false,
+     true
+    ]
+   ],
+   "action": {
+    "action": "open_app",
+    "name": "Maps"
+   },
+   "expected_screen": [
+    "[0] button \"Phone\""
+   ],
+   "expected_user": "Task: Open Maps\nApp: unknown\nDone so far:\nnothing yet\nScreen:\n[0] button \"Phone\"\nReply with one JSON action.",
+   "expected_action": "{\"action\":\"open_app\",\"name\":\"Maps\"}",
+   "expected_chat_prompt": "<|im_start|>system\nYou are Phone Whisperer, an assistant that operates an Android phone for its owner.\nEach turn you get the owner's task, the steps done so far and the elements on the screen.\nReply with exactly one JSON object for the next action, and nothing else.\nActions:\n{\"action\":\"tap\",\"id\":N}\n{\"action\":\"long_press\",\"id\":N}\n{\"action\":\"type\",\"id\":N,\"text\":\"...\"}\n{\"action\":\"scroll\",\"id\":N,\"dir\":\"down\"} (dir is up or down)\n{\"action\":\"back\"}\n{\"action\":\"home\"}\n{\"action\":\"open_app\",\"name\":\"...\"}\n{\"action\":\"wait\"}\n{\"action\":\"ask\",\"question\":\"...\"} when the task is unclear or you need the owner\n{\"action\":\"done\",\"summary\":\"...\"} when the task is finished\nAdd \"risky\":true to any action that sends, posts, shares, deletes, cancels, pays, buys or cannot be undone.\nOnly use ids that appear on the screen. If an example from the owner is given, follow the same steps.<|im_end|>\n<|im_start|>user\nTask: Open Maps\nApp: unknown\nDone so far:\nnothing yet\nScreen:\n[0] button \"Phone\"\nReply with one JSON action.<|im_end|>\n<|im_start|>assistant\n"
+  },
+  {
+   "name": "control_chars",
+   "task": "a\u0001b\u000bc d",
+   "app": "Ctl",
+   "example": null,
+   "history": [],
+   "elements": [
+    [
+     0,
+     "text",
+     "\u0007bell\u001f",
+     "\u0000",
+     null,
+     false,
+     true
+    ]
+   ],
+   "action": {
+    "action": "wait",
+    "summary": "ctl\u0001\u001f"
+   },
+   "expected_screen": [
+    "[0] text \"bell\" value=\"\""
+   ],
+   "expected_user": "Task: a\u0001b c d\nApp: Ctl\nDone so far:\nnothing yet\nScreen:\n[0] text \"bell\" value=\"\"\nReply with one JSON action.",
+   "expected_action": "{\"action\":\"wait\",\"summary\":\"ctl  \"}",
+   "expected_chat_prompt": "<|im_start|>system\nYou are Phone Whisperer, an assistant that operates an Android phone for its owner.\nEach turn you get the owner's task, the steps done so far and the elements on the screen.\nReply with exactly one JSON object for the next action, and nothing else.\nActions:\n{\"action\":\"tap\",\"id\":N}\n{\"action\":\"long_press\",\"id\":N}\n{\"action\":\"type\",\"id\":N,\"text\":\"...\"}\n{\"action\":\"scroll\",\"id\":N,\"dir\":\"down\"} (dir is up or down)\n{\"action\":\"back\"}\n{\"action\":\"home\"}\n{\"action\":\"open_app\",\"name\":\"...\"}\n{\"action\":\"wait\"}\n{\"action\":\"ask\",\"question\":\"...\"} when the task is unclear or you need the owner\n{\"action\":\"done\",\"summary\":\"...\"} when the task is finished\nAdd \"risky\":true to any action that sends, posts, shares, deletes, cancels, pays, buys or cannot be undone.\nOnly use ids that appear on the screen. If an example from the owner is given, follow the same steps.<|im_end|>\n<|im_start|>user\nTask: a\u0001b c d\nApp: Ctl\nDone so far:\nnothing yet\nScreen:\n[0] text \"bell\" value=\"\"\nReply with one JSON action.<|im_end|>\n<|im_start|>assistant\n"
+  }
+ ],
+ "step_cases": [
+  {
+   "args": [
+    1,
+    "tap",
+    "Settings",
+    null
+   ],
+   "expected": "1. tap \"Settings\""
+  },
+  {
+   "args": [
+    2,
+    "type",
+    "Search",
+    "dark mode"
+   ],
+   "expected": "2. type \"Search\" text=\"dark mode\""
+  },
+  {
+   "args": [
+    3,
+    "back",
+    null,
+    null
+   ],
+   "expected": "3. back"
+  },
+  {
+   "args": [
+    4,
+    "scroll down",
+    "Chats",
+    null
+   ],
+   "expected": "4. scroll down \"Chats\""
+  },
+  {
+   "args": [
+    5,
+    "type",
+    "Message",
+    "say \"hi\"\nthere"
+   ],
+   "expected": "5. type \"Message\" text=\"say 'hi' there\""
+  },
+  {
+   "args": [
+    12,
+    "long_press",
+    "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+   ],
+   "expected": "12. long_press \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…\" text=\"yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy…\""
+  },
+  {
+   "args": [
+    3,
+    "tap",
+    "",
+    ""
+   ],
+   "expected": "3. tap"
+  }
+ ],
+ "clean_cases": [
+  {
+   "s": "  a \t b\n\nc  ",
+   "max": 80,
+   "expected": "a b c"
+  },
+  {
+   "s": "say \"hi\"",
+   "max": 80,
+   "expected": "say 'hi'"
+  },
+  {
+   "s": "abcdef",
+   "max": 4,
+   "expected": "abc…"
+  },
+  {
+   "s": "ab   cdef",
+   "max": 4,
+   "expected": "ab…"
+  },
+  {
+   "s": "ab cdefg",
+   "max": 3,
+   "expected": "ab…"
+  },
+  {
+   "s": "🙂🙂🙂🙂",
+   "max": 5,
+   "expected": "🙂🙂…"
+  },
+  {
+   "s": " x ",
+   "max": 80,
+   "expected": " x "
+  },
+  {
+   "s": null,
+   "max": 10,
+   "expected": ""
+  }
+ ],
+ "risky_cases": [
+  {
+   "s": "Send",
+   "expected": true
+  },
+  {
+   "s": "Cancel plan",
+   "expected": true
+  },
+  {
+   "s": "Keep plan",
+   "expected": false
+  },
+  {
+   "s": "Unfollow",
+   "expected": true
+  },
+  {
+   "s": "Following",
+   "expected": false
+  },
+  {
+   "s": "Sign out now",
+   "expected": true
+  },
+  {
+   "s": "Signout",
+   "expected": false
+  },
+  {
+   "s": "Delete chat",
+   "expected": true
+  },
+  {
+   "s": "Deleted items",
+   "expected": false
+  },
+  {
+   "s": "Backend",
+   "expected": false
+  },
+  {
+   "s": "End membership",
+   "expected": true
+  },
+  {
+   "s": "Clear",
+   "expected": true
+  },
+  {
+   "s": "ARCHIVE",
+   "expected": true
+  },
+  {
+   "s": "Save",
+   "expected": false
+  },
+  {
+   "s": "Log out",
+   "expected": true
+  },
+  {
+   "s": "Confirm cancellation",
+   "expected": true
+  },
+  {
+   "s": "Order history",
+   "expected": true
+  },
+  {
+   "s": "Weekend",
+   "expected": false
+  },
+  {
+   "s": "Hide chat",
+   "expected": true
+  },
+  {
+   "s": "Pay $5",
+   "expected": true
+  }
+ ]
+}
